@@ -6,13 +6,15 @@
 
 ```
 index.html            главная
-projects.html         портфолио (/projects), фильтры по типам работ
+free-resources.html   бесплатные ресурсы (/free-resources): 3D-генератор коробок и шаблон Kickstarter-страницы в Figma
+3d-box.html           страница 3D-генератора коробок (/3d-box), сам инструмент — в tools/3d-box-app.html (показан во фрейме)
+tools/3d-box-app.html 3D box mockup generator: HTML + WebGL, всё работает в браузере, файлы никуда не загружаются
+projects.html         старый адрес /projects, перенаправляет на главную
 policy.html           политика конфиденциальности (/policy)
 404.html              страница «не найдено»
 assets/
-  css/style.css       все стили; 1rem = 10px макета 1200px
-  js/projects-data.js список проектов для /projects + окна «Project details»
-  js/main.js          карусели, фильтры портфолио, всплывающие окна, анимации появления
+  css/style.css       все стили; 1rem = 10px макета 1200px; от 1024px вся страница масштабируется как макет, уже — одна колонка
+  js/main.js          карусели (превью Kickstarter-страниц, видео, партнёры), анимации появления
   img/…               картинки, разложены по разделам
   video/hero-dice.mp4 крутящийся кубик на первом экране
 ```
@@ -20,9 +22,9 @@ assets/
 ## Как править
 
 - **Тексты, цены, услуги** — прямо в `index.html`. Каждая услуга — отдельный блок `<article class="svc …">`, под ней блок `What's included` (`<div class="ticket">`).
-- **Добавить проект в портфолио** — скопировать запись в `assets/js/projects-data.js`, положить картинки в `assets/img/projects/<slug>/`. `tags` — фильтры в портфолио.
+- **Free Resources** — блоки `<article class="res">` в `free-resources.html`: слева превью и кнопки, справа видео Loom (`https://www.loom.com/embed/<id>`).
   Ссылка `#popup-<slug>` открывает окно «Project details»; его плитки описаны в `PROJECT_DETAILS` в конце того же файла.
-- **Партнёры** — блок `partners` в `index.html`: логотипы в одну строку, на телефонах строка едет сама. Каждый логотип указан дважды (вторая копия с `aria-hidden` нужна для бесконечной ленты) — при добавлении партнёра добавьте обе копии.
+- **Партнёры** — `<li>` в блоке `carousel--partners` в `index.html`: на экранах от 1024px все в одну строку, уже — по три с листанием.
 - **Кнопки записи** ведут на Calendly: `https://calendly.com/artem-d10-design/30min`.
 
 ## Кэш браузера
