@@ -1,5 +1,5 @@
 /*
- * Projects shown on the home page slider and on /projects.
+ * Projects shown on /projects.
  *
  * To add a project: copy one entry, change the texts and put its images into
  * assets/img/projects/<slug>/. Card images are layered exactly like on the Tilda site:
@@ -12,7 +12,6 @@
  *           (its tiles are in PROJECT_DETAILS below); any URL opens in a new tab;
  *           null = card is not clickable.
  * tags:     filters on /projects (graphic, kickstarter, video, website)
- * home:     position in the home page slider (omit to hide it there)
  */
 window.PROJECTS = [
   {
@@ -21,7 +20,6 @@ window.PROJECTS = [
     publisher: "Hobby World",
     link: "https://boardgamegeek.com/boardgame/409572/intent-to-kill",
     tags: ["graphic"],
-    home: 1,
     layers: [
       { role: 'base', src: 'assets/img/projects/intent-to-kill/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/intent-to-kill/product.webp', x: 16, y: 89, w: 272, h: 248 },
@@ -35,7 +33,6 @@ window.PROJECTS = [
     publisher: "Speaks & Spells Publishing",
     link: "https://www.kickstarter.com/projects/speaksandspells/wild-magic-reimagined/description",
     tags: ["kickstarter"],
-    home: 2,
     layers: [
       { role: 'base', src: 'assets/img/projects/wild-magic-reimagined/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/wild-magic-reimagined/product.webp', x: 16, y: 88, w: 272, h: 248 },
@@ -49,7 +46,6 @@ window.PROJECTS = [
     publisher: "Cosmodrome Games",
     link: "https://boardgamegeek.com/boardgame/344768/mobile-markets-a-smartphone-inc-game",
     tags: ["graphic", "website"],
-    home: 3,
     layers: [
       { role: 'base', src: 'assets/img/projects/mobile-markets/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/mobile-markets/product.webp', x: 16, y: 89, w: 272, h: 248 },
@@ -63,7 +59,6 @@ window.PROJECTS = [
     publisher: "Timashov Games",
     link: "https://boardgamegeek.com/boardgame/399115/photo-tour-north-america",
     tags: ["graphic"],
-    home: 5,
     layers: [
       { role: 'base', src: 'assets/img/projects/phototour/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/phototour/product.webp', x: 16, y: 89, w: 272, h: 337 },
@@ -77,7 +72,6 @@ window.PROJECTS = [
     publisher: "Shvili Games",
     link: "#popup-diceverse",
     tags: ["graphic", "kickstarter"],
-    home: 8,
     layers: [
       { role: 'base', src: 'assets/img/projects/diceverse/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/diceverse/product.webp', x: 16, y: 89, w: 272, h: 248 },
@@ -117,7 +111,6 @@ window.PROJECTS = [
     publisher: "Cosmodrome Games",
     link: "#popup-frozen-frontier",
     tags: ["graphic", "kickstarter", "video", "website"],
-    home: 9,
     layers: [
       { role: 'base', src: 'assets/img/projects/frozen-frontier/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/frozen-frontier/product.webp', x: 16, y: 89, w: 272, h: 248 },
@@ -131,7 +124,6 @@ window.PROJECTS = [
     publisher: "Timashov Games",
     link: "https://boardgamegeek.com/boardgame/432493/habitopia",
     tags: ["graphic"],
-    home: 10,
     layers: [
       { role: 'base', src: 'assets/img/projects/habitopia/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/habitopia/product.webp', x: 16, y: 89, w: 263, h: 325 },
@@ -145,7 +137,6 @@ window.PROJECTS = [
     publisher: "AJC Games",
     link: "#popup-the-crimson-queen",
     tags: ["kickstarter"],
-    home: 11,
     layers: [
       { role: 'base', src: 'assets/img/projects/the-crimson-queen/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/the-crimson-queen/product.webp', x: 16, y: 89, w: 263, h: 240 },
@@ -159,7 +150,6 @@ window.PROJECTS = [
     publisher: "Shvili Games",
     link: "https://www.youtube.com/watch?v=v2vWw6Ygsrw",
     tags: ["video"],
-    home: 12,
     layers: [
       { role: 'base', src: 'assets/img/projects/meenakshi-temple/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/meenakshi-temple/product.webp', x: 16, y: 89, w: 272, h: 280 },
@@ -173,7 +163,6 @@ window.PROJECTS = [
     publisher: "Timashov Games",
     link: "https://boardgamegeek.com/boardgame/432492/synthesis-the-molecular-journey",
     tags: ["graphic"],
-    home: 13,
     layers: [
       { role: 'base', src: 'assets/img/projects/synthesis/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/synthesis/product.webp', x: 26, y: 81, w: 250, h: 309 },
@@ -187,7 +176,6 @@ window.PROJECTS = [
     publisher: "Cosmodrome Games",
     link: "#popup-roast-and-toast",
     tags: ["website"],
-    home: 15,
     layers: [
       { role: 'base', src: 'assets/img/projects/roast-and-toast/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/roast-and-toast/product.webp', x: 16, y: 89, w: 272, h: 248 },
@@ -200,7 +188,6 @@ window.PROJECTS = [
     publisher: "Milerd",
     link: "https://www.kickstarter.com/projects/milerd/ecotracker",
     tags: ["kickstarter"],
-    home: 17,
     layers: [
       { role: 'base', src: 'assets/img/projects/ecotracker/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/ecotracker/product.webp', x: 16, y: 8, w: 232, h: 416 },
@@ -213,7 +200,6 @@ window.PROJECTS = [
     publisher: "Shvili Games",
     link: "#popup-dice-fishing",
     tags: ["graphic", "kickstarter", "video"],
-    home: 4,
     layers: [
       { role: 'base', src: 'assets/img/projects/dice-fishing/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/dice-fishing/product.webp', x: 16, y: 93, w: 263, h: 240 },
@@ -227,7 +213,6 @@ window.PROJECTS = [
     publisher: "Kerisa Games",
     link: null,
     tags: ["kickstarter"],
-    home: 6,
     layers: [
       { role: 'base', src: 'assets/img/projects/marble-football/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/marble-football/product.webp', x: 21, y: 93, w: 263, h: 240 },
@@ -241,7 +226,6 @@ window.PROJECTS = [
     publisher: "Timashov Games",
     link: "https://www.amazon.com/Ocean-Marine-Life-Kids-Story-Driven-ebook/dp/B0G3T5NS97/",
     tags: ["graphic"],
-    home: 7,
     layers: [
       { role: 'base', src: 'assets/img/projects/ocean-and-marine-life/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/ocean-and-marine-life/product.webp', x: 16, y: 123, w: 263, h: 240 },
@@ -255,7 +239,6 @@ window.PROJECTS = [
     publisher: "",
     link: null,
     tags: ["graphic"],
-    home: 14,
     layers: [
       { role: 'base', src: 'assets/img/projects/morphdice/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/morphdice/product.webp', x: 16, y: 109, w: 272, h: 248 },
@@ -268,7 +251,6 @@ window.PROJECTS = [
     publisher: "Play to Z",
     link: null,
     tags: ["graphic"],
-    home: 16,
     layers: [
       { role: 'base', src: 'assets/img/projects/sell-sheets/base.webp', x: 16, y: 8, w: 272, h: 416 },
       { role: 'product', src: 'assets/img/projects/sell-sheets/product.webp', x: 16, y: 109, w: 272, h: 248 },

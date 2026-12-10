@@ -11,8 +11,8 @@ policy.html           политика конфиденциальности (/po
 404.html              страница «не найдено»
 assets/
   css/style.css       все стили; 1rem = 10px макета 1200px
-  js/projects-data.js список проектов (карточки на главной и в портфолио) + окна «Project details»
-  js/main.js          слайдер, фильтры, всплывающие окна, видеоплеер, анимации появления
+  js/projects-data.js список проектов для /projects + окна «Project details»
+  js/main.js          карусели, фильтры портфолио, всплывающие окна, анимации появления
   img/…               картинки, разложены по разделам
   video/hero-dice.mp4 крутящийся кубик на первом экране
 ```
@@ -20,8 +20,7 @@ assets/
 ## Как править
 
 - **Тексты, цены, услуги** — прямо в `index.html`. Каждая услуга — отдельный блок `<article class="svc …">`, под ней блок `What's included` (`<div class="ticket">`).
-- **Добавить проект** — скопировать запись в `assets/js/projects-data.js`, положить картинки в `assets/img/projects/<slug>/`.
-  `home: N` — место в слайдере на главной, `tags` — фильтры в портфолио.
+- **Добавить проект в портфолио** — скопировать запись в `assets/js/projects-data.js`, положить картинки в `assets/img/projects/<slug>/`. `tags` — фильтры в портфолио.
   Ссылка `#popup-<slug>` открывает окно «Project details»; его плитки описаны в `PROJECT_DETAILS` в конце того же файла.
 - **Отзывы** — блок `reviews` и окна `<dialog id="review-…">` в конце `index.html`.
 - **Кнопки записи** ведут на Calendly: `https://calendly.com/artem-d10-design/30min`.
@@ -50,6 +49,7 @@ npx serve .
 4. После обновления DNS включить в Settings → Pages галочку **Enforce HTTPS**.
 5. Отключить домен в настройках проекта на Тильде.
 
-## Что ещё лежит не у нас
+## Карусели на главной
 
-- Два ролика хранятся на `tilda-files.testers-site.ru`: видео в ноутбуке (блок Landing pages) и The Crimson Queen (блок Kickstarter Video). Их лучше скачать в `assets/video/` и поменять ссылки в `index.html`.
+- **Kickstarter Page Design** — превью страниц: `<li>` в блоке `carousel--shots` в `index.html`, картинки `assets/img/services/ks-page-<slug>.webp` (544×936, длинный скриншот страницы Kickstarter от вкладок вниз).
+- **Kickstarter Video** — `<li class="vslide">` (YouTube: `data-youtube="ID"`, свой файл: `data-mp4="assets/video/…"`) и кнопка-миниатюра `vthumb` в том же порядке.
