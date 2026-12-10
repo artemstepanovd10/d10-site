@@ -787,3 +787,8 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
   .svc__art--testing { top: 9.6rem; }
 }
 @media (max-width: 1023px) { .hero__title { font-size: var(--fs-display); line-height: var(--lh-display); } }
+
+/* images carry width/height attributes for layout stability; CSS keeps them fluid */
+:where(img) { height: auto; }
+.tool-info { margin-top: 6rem; }
+.tool-info .qa { margin-top: 3.2rem; }
