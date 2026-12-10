@@ -22,7 +22,7 @@ assets/
 - **Тексты, цены, услуги** — прямо в `index.html`. Каждая услуга — отдельный блок `<article class="svc …">`, под ней блок `What's included` (`<div class="ticket">`).
 - **Добавить проект в портфолио** — скопировать запись в `assets/js/projects-data.js`, положить картинки в `assets/img/projects/<slug>/`. `tags` — фильтры в портфолио.
   Ссылка `#popup-<slug>` открывает окно «Project details»; его плитки описаны в `PROJECT_DETAILS` в конце того же файла.
-- **Отзывы** — блок `reviews` и окна `<dialog id="review-…">` в конце `index.html`.
+- **Партнёры** — блок `partners` в `index.html`: логотипы в одну строку, на телефонах строка едет сама. Каждый логотип указан дважды (вторая копия с `aria-hidden` нужна для бесконечной ленты) — при добавлении партнёра добавьте обе копии.
 - **Кнопки записи** ведут на Calendly: `https://calendly.com/artem-d10-design/30min`.
 
 ## Кэш браузера
@@ -56,4 +56,4 @@ npx serve .
 ## Карусели на главной
 
 - **Kickstarter Page Design** — превью страниц: `<li>` в блоке `carousel--shots` в `index.html`, картинки `assets/img/services/ks-page-<slug>.webp` (544×936, длинный скриншот страницы Kickstarter от вкладок вниз).
-- **Kickstarter Video** — `<li class="vslide">` (YouTube: `data-youtube="ID"`, свой файл: `data-mp4="assets/video/…"`) и кнопка-миниатюра `vthumb` в том же порядке.
+- **Kickstarter Video** — `<li class="vslide">` в блоке `carousel--video` (YouTube: `data-youtube="ID"`, свой файл: `data-mp4="assets/video/…"`, `data-poster` — обложка). Карусель бесконечная, текущее видео по центру, соседние видны по бокам.

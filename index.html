@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/img/brand/icon-192.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/opx8mby.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612101440">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612101446">
   <link rel="preload" as="image" href="assets/img/hero-dice-poster.webp">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NTPPJZ55');</script>
@@ -114,7 +114,7 @@
           <p>We create Kickstarter videos that clearly communicate your game and support your campaign page.</p>
           <p>Each video is built around explaining the core idea of the game in a clear and visually engaging way.</p>
         </div>
-        <div class="carousel carousel--video" data-carousel data-video-carousel>
+        <div class="carousel carousel--video" data-carousel data-carousel-loop>
           <div class="carousel__stage">
             <button class="carousel__arrow carousel__arrow--prev" type="button" data-carousel-prev aria-label="Previous video"><img src="assets/img/ui/arrow.svg" alt=""></button>
             <div class="carousel__viewport" data-carousel-viewport>
@@ -125,18 +125,12 @@
               <li class="vslide" data-mp4="assets/video/the-crimson-queen.mp4" data-title="The Crimson Queen" data-poster="assets/img/videos/the-crimson-queen-large.webp"></li>
               <li class="vslide" data-youtube="TzVlMxeC1SE" data-title="Siege Perilous" data-poster="assets/img/videos/siege-perilous-large.webp"></li>
               <li class="vslide" data-youtube="-cTiTw5PF-A" data-title="Primacy Official Teaser" data-poster="https://i.ytimg.com/vi/-cTiTw5PF-A/maxresdefault.jpg"></li>
+              <li class="vslide" data-mp4="assets/video/soloq-teaser.mp4" data-title="SoloQ: Echoes in the Void — teaser" data-poster="assets/img/videos/soloq-large.webp"></li>
               </ul>
             </div>
             <button class="carousel__arrow carousel__arrow--next" type="button" data-carousel-next aria-label="Next video"><img src="assets/img/ui/arrow.svg" alt=""></button>
           </div>
-          <div class="vthumbs" data-carousel-thumbs>
-          <button class="vthumb" type="button" aria-label="Diceverse"><img src="assets/img/videos/diceverse.webp" alt="" loading="lazy"></button>
-          <button class="vthumb" type="button" aria-label="Meenakshi Temple"><img src="assets/img/videos/meenakshi-temple.webp" alt="" loading="lazy"></button>
-          <button class="vthumb" type="button" aria-label="TiberPunk"><img src="assets/img/videos/tiberpunk.webp" alt="" loading="lazy"></button>
-          <button class="vthumb" type="button" aria-label="The Crimson Queen"><img src="assets/img/videos/the-crimson-queen.webp" alt="" loading="lazy"></button>
-          <button class="vthumb" type="button" aria-label="Siege Perilous"><img src="assets/img/videos/siege-perilous.webp" alt="" loading="lazy"></button>
-          <button class="vthumb" type="button" aria-label="Primacy Official Teaser"><img src="https://i.ytimg.com/vi/-cTiTw5PF-A/mqdefault.jpg" alt="" loading="lazy"></button>
-          </div>
+          <div class="carousel__dots" data-carousel-dots></div>
         </div>
       </div>
     </article>
@@ -274,40 +268,24 @@
   <!-- ============ PARTNERS ============ -->
   <section class="partners">
     <h2 class="section-title section-title--md">Partners</h2>
-    <div class="partners__grid">
-      <img src="assets/img/partners/play-to-z.png" alt="Play to Z" loading="lazy">
-      <img src="assets/img/partners/spielcraft-games.png" alt="Spielcraft Games" loading="lazy">
-      <img src="assets/img/partners/ajc-games.png" alt="AJC Games" loading="lazy">
-      <img src="assets/img/partners/cosmodrome-games.png" alt="Cosmodrome Games" loading="lazy">
-      <img src="assets/img/partners/hobby-world.png" alt="Hobby World" loading="lazy">
-      <img src="assets/img/partners/soloq.png" alt="SoloQ" loading="lazy">
+    <div class="partners__line">
+      <div class="partners__track">
+        <img src="assets/img/partners/play-to-z.png" alt="Play to Z" loading="lazy">
+        <img src="assets/img/partners/spielcraft-games.png" alt="Spielcraft Games" loading="lazy">
+        <img src="assets/img/partners/ajc-games.png" alt="AJC Games" loading="lazy">
+        <img src="assets/img/partners/cosmodrome-games.png" alt="Cosmodrome Games" loading="lazy">
+        <img src="assets/img/partners/hobby-world.png" alt="Hobby World" loading="lazy">
+        <img src="assets/img/partners/soloq.png" alt="SoloQ" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/play-to-z.png" alt="" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/spielcraft-games.png" alt="" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/ajc-games.png" alt="" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/cosmodrome-games.png" alt="" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/hobby-world.png" alt="" loading="lazy">
+        <img aria-hidden="true" src="assets/img/partners/soloq.png" alt="" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <!-- ============ REVIEWS ============ -->
-  <section class="reviews">
-    <h2 class="section-title section-title--md">Our Clients <span class="accent">Love Us</span></h2>
-    <div class="reviews__grid container">
-      <article class="review">
-        <img class="review__avatar" src="assets/img/reviews/open-borders.png" alt="Open Borders Studio" loading="lazy">
-        <h3 class="review__name">Ivan Lashin</h3><p class="review__company">Open Borders Studio</p>
-        <p class="review__text">We started our partnership in 2019: still working, and planning to work with D10 Design in the predictable future. Studio goes a long way to make projects look and feel great - from tiny bits on iconography to board game covers they make the game pop, sometimes even more then artwork inside.</p>
-        <button class="review__more" type="button" data-open="review-ivan">Read more</button>
-      </article>
-      <article class="review">
-        <img class="review__avatar" src="assets/img/reviews/shvili-games.png" alt="Shvili Games" loading="lazy">
-        <h3 class="review__name">Marina</h3><p class="review__company">Shvili Games</p>
-        <p class="review__text">As a small indie publishing company, working with D10 Design has been an absolute lifesaver. We release just one or two games a year, so maintaining an in-house design team has always been a challenge, and working with freelancers comes with its own set of drawbacks.</p>
-        <button class="review__more" type="button" data-open="review-marina">Read more</button>
-      </article>
-      <article class="review">
-        <img class="review__avatar" src="assets/img/reviews/timashov.png" alt="Timashov Publishing" loading="lazy">
-        <h3 class="review__name">Evgeny Timashov</h3><p class="review__company">Timashov Publishing</p>
-        <p class="review__text">I’ve been working with this design studio on all Timashov Publishing games, including Photo Tour, and they’ve been fantastic every time. From the very first concepts, they nailed the style and vibe I was looking for, matching my initial references perfectly.</p>
-        <button class="review__more" type="button" data-open="review-evgeny">Read more</button>
-      </article>
-    </div>
-  </section>
 
   <!-- ============ CALL TO ACTION ============ -->
   <section class="cta container">
@@ -337,42 +315,11 @@
   <div class="modal__wrap"><div class="details"><h2 class="details__title">Project details</h2><div class="details__grid"></div></div></div>
 </dialog>
 
-<dialog class="modal" id="review-ivan" aria-label="Review: Ivan Lashin">
-  <button class="modal__close" type="button" aria-label="Close"></button>
-  <div class="modal__wrap"><div class="review-full">
-    <img class="review-full__img" src="assets/img/reviews/open-borders-wide.png" alt="Open Borders Studio" loading="lazy">
-    <p class="review-full__company">Open Borders Studio</p><h2 class="review-full__name">Ivan Lashin</h2>
-    <div class="review-full__text"><p>We started our partnership in 2019: still working, and planning to work with D10 Design in the predictable future. Studio goes a long way to make projects look and feel great - from tiny bits on iconography to board game covers they make the game pop, sometimes even more then artwork inside.</p></div>
-  </div></div>
-</dialog>
 
-<dialog class="modal" id="review-marina" aria-label="Review: Marina, Shvili Games">
-  <button class="modal__close" type="button" aria-label="Close"></button>
-  <div class="modal__wrap"><div class="review-full">
-    <img class="review-full__img" src="assets/img/reviews/shvili-games-wide.png" alt="Shvili Games" loading="lazy">
-    <p class="review-full__company">Shvili Games</p><h2 class="review-full__name">Marina</h2>
-    <div class="review-full__text">
-      <p>As a small indie publishing company, working with D10 Design has been an absolute lifesaver. We release just one or two games a year, so maintaining an in-house design team has always been a challenge, and working with freelancers comes with its own set of drawbacks — they can be unavailable exactly when we need something done.</p>
-      <p>D10 Design’s large team of designers allows us to tackle both big and small tasks exactly when we need them. We’re truly grateful for a service like this and have been happily using it for several years now.</p>
-    </div>
-  </div></div>
-</dialog>
 
-<dialog class="modal" id="review-evgeny" aria-label="Review: Evgeny Timashov">
-  <button class="modal__close" type="button" aria-label="Close"></button>
-  <div class="modal__wrap"><div class="review-full">
-    <img class="review-full__img" src="assets/img/reviews/timashov-wide.png" alt="Timashov Publishing" loading="lazy">
-    <p class="review-full__company">Timashov Publishing</p><h2 class="review-full__name">Evgeny Timashov</h2>
-    <div class="review-full__text">
-      <p>I’ve been working with this design studio on all Timashov Publishing games, including Photo Tour, and they’ve been fantastic every time. From the very first concepts, they nailed the style and vibe I was looking for, matching my initial references perfectly.</p>
-      <p>They really understand how to make component interface elements not just look good, but work smoothly in the game. And they’re equally skilled at making rulebook outlines clear, catching what’s most important and highlighting it with design tools.</p>
-      <p>Communication is always clear, deadlines are respected, and I never have to micromanage. I can set the core goal, share the creative task once, and they come back with designs that are already on point. After a few polishing cycles, the final result is always perfect.</p>
-    </div>
-  </div></div>
-</dialog>
 
-<script src="assets/js/projects-data.js?v=202612101440"></script>
-<script src="assets/js/main.js?v=202612101440"></script>
+<script src="assets/js/projects-data.js?v=202612101446"></script>
+<script src="assets/js/main.js?v=202612101446"></script>
 <!-- Yandex.Metrika counter 102760953 -->
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(102760953,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true,ecommerce:"dataLayer"});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/102760953" style="position:absolute;left:-9999px" alt=""></div></noscript>

@@ -109,70 +109,92 @@
 
   $$('[data-carousel]').forEach(function (root) {
     var vp = $('[data-carousel-viewport]', root);
-    var items = Array.prototype.slice.call(vp.querySelector('ul').children);
+    var track = vp.querySelector('ul');
+    var loop = root.hasAttribute('data-carousel-loop');   // endless, current item centred (videos)
     var dotsBox = $('[data-carousel-dots]', root);
-    var thumbs = $$('[data-carousel-thumbs] > *', root);
-    var slides = $$('.vslide', root);
-    slides.forEach(function (sl) {
-      showPoster(sl);
-      sl.addEventListener('click', function (e) { if (e.target.closest('.vslide__play')) play(sl); });
+    var originals = Array.prototype.slice.call(track.children);
+    var n = originals.length;
+    var CLONES = loop ? Math.min(2, n) : 0;
+
+    // Endless mode: copies of the last items before the first one and of the first items after the last one
+    if (loop) {
+      originals.slice(-CLONES).reverse().forEach(function (li) { var c = li.cloneNode(true); c.dataset.clone = '1'; c.setAttribute('aria-hidden', 'true'); track.insertBefore(c, track.firstChild); });
+      originals.slice(0, CLONES).forEach(function (li) { var c = li.cloneNode(true); c.dataset.clone = '1'; c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    }
+    var items = Array.prototype.slice.call(track.children);
+    items.forEach(function (li, k) {
+      li.dataset.real = String(loop ? ((k - CLONES) % n + n) % n : k);
+      if (li.classList.contains('vslide')) showPoster(li);
     });
 
     var stepW = function () {
-      var gap = parseFloat(getComputedStyle(vp.querySelector('ul')).columnGap) || 0;
-      return items[0].getBoundingClientRect().width + gap;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return items[0].offsetWidth + gap;
     };
-    var perView = function () { return Math.max(1, Math.round((vp.clientWidth - 24) / stepW())); };
-    var pages = function () { return Math.max(1, items.length - perView() + 1); };
-    var current = function () { return Math.min(pages() - 1, Math.round(vp.scrollLeft / stepW())); };
+    var perView = function () { return loop ? 1 : Math.max(1, Math.round((vp.clientWidth - 24) / stepW())); };
+    var pages = function () { return loop ? n : Math.max(1, n - perView() + 1); };
+    var domIndex = function () { return Math.max(0, Math.min(items.length - 1, Math.round(vp.scrollLeft / stepW()))); };
+    var current = function () { return loop ? Number(items[domIndex()].dataset.real) : Math.min(pages() - 1, domIndex()); };
+    var scrollToDom = function (i, instant) { vp.scrollTo({ left: i * stepW(), behavior: instant ? 'instant' : 'smooth' }); };
     var goTo = function (i) {
-      var n = pages();
-      i = (i + n) % n; // wrap around at the ends
-      vp.scrollTo({ left: i * stepW() });
+      if (loop) { scrollToDom(domIndex() + (i - current())); return; }
+      var p = pages(); scrollToDom((i + p) % p);   // wrap around at the ends
     };
+    var step = function (d) { if (loop) scrollToDom(domIndex() + d); else goTo(current() + d); };
 
     var renderDots = function () {
       if (!dotsBox) return;
-      var n = pages();
-      if (dotsBox.children.length !== n) {
+      var p = pages();
+      if (dotsBox.children.length !== p) {
         dotsBox.innerHTML = '';
-        for (var i = 0; i < n; i++) {
+        for (var i = 0; i < p; i++) {
           var b = document.createElement('button');
           b.type = 'button'; b.setAttribute('aria-label', 'Go to ' + (i + 1));
           b.addEventListener('click', goTo.bind(null, i));
           dotsBox.appendChild(b);
         }
       }
-      dotsBox.hidden = n < 2;
+      dotsBox.hidden = p < 2;
     };
+
     var last = -1;
     var update = function () {
-      var i = current();
+      var i = current(), di = domIndex();
       if (dotsBox) Array.prototype.forEach.call(dotsBox.children, function (b, k) { b.setAttribute('aria-current', String(k === i)); });
-      thumbs.forEach(function (t, k) { t.setAttribute('aria-current', String(k === i)); });
+      if (loop) items.forEach(function (li, k) { li.classList.toggle('is-active', k === di); });
       if (i !== last) {
-        // stop a video that scrolled out of view
-        slides.forEach(function (sl, k) { if (k !== i && sl.classList.contains('is-playing')) showPoster(sl); });
-        var th = thumbs[i];
-        if (th && th.parentElement.scrollWidth > th.parentElement.clientWidth) {
-          th.parentElement.scrollTo({ left: th.offsetLeft - th.parentElement.clientWidth / 2 + th.offsetWidth / 2, behavior: 'smooth' });
-        }
+        // stop a video that is no longer in the middle
+        items.forEach(function (li, k) { if (k !== di && li.classList.contains('is-playing')) showPoster(li); });
         last = i;
       }
       var single = pages() < 2;
       $$('[data-carousel-prev], [data-carousel-next]', root).forEach(function (b) { b.hidden = single; });
     };
+    // when the scroll stops on a copy, jump to the real item without animation
+    var settle = function () {
+      if (!loop) return;
+      var di = domIndex();
+      if (di < CLONES) scrollToDom(di + n, true);
+      else if (di >= CLONES + n) scrollToDom(di - n, true);
+    };
 
-    $$('[data-carousel-prev]', root).forEach(function (b) { b.addEventListener('click', function () { goTo(current() - 1); }); });
-    $$('[data-carousel-next]', root).forEach(function (b) { b.addEventListener('click', function () { goTo(current() + 1); }); });
-    thumbs.forEach(function (t, k) { t.addEventListener('click', function () { goTo(k); }); });
+    $$('[data-carousel-prev]', root).forEach(function (b) { b.addEventListener('click', function () { step(-1); }); });
+    $$('[data-carousel-next]', root).forEach(function (b) { b.addEventListener('click', function () { step(1); }); });
+    items.forEach(function (li, k) {
+      li.addEventListener('click', function (e) {
+        if (loop && k !== domIndex()) { e.preventDefault(); scrollToDom(k); return; }   // a side video: bring it to the middle
+        if (li.classList.contains('vslide') && e.target.closest('.vslide__play')) play(li);
+      });
+    });
 
-    var ticking = false;
+    var ticking = false, settleTimer;
     vp.addEventListener('scroll', function () {
+      clearTimeout(settleTimer); settleTimer = setTimeout(settle, 140);
       if (ticking) return; ticking = true;
       requestAnimationFrame(function () { ticking = false; update(); });
     }, { passive: true });
-    window.addEventListener('resize', function () { renderDots(); update(); });
+    window.addEventListener('resize', function () { renderDots(); scrollToDom(loop ? CLONES + current() : current(), true); update(); });
+    if (loop) scrollToDom(CLONES, true);
     renderDots(); update();
   });
 
