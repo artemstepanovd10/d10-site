@@ -1,0 +1,33 @@
+# D10 Design
+
+> D10 Design is a Kickstarter design studio for board games: campaign pages, CGI videos, 3D renders and print-ready graphic design. Official Kickstarter Expert Partner. Campaigns with D10 Design's work behind them have raised more than $1.5M.
+
+D10 Design works with board game publishers and creators on Kickstarter and Gamefound campaigns. It has been working since 2019. Artem Stepanov is a co-founder of D10 Design and the CEO and founder of the board game publisher Shvili Games; the two teams share experience, including publishing.
+
+Campaign videos are CGI: made entirely with computer graphics, with no live-action filming.
+
+## Main pages
+
+- [Home](https://d10.design/): services, prices, examples, how we work and contact.
+- [Free resources](https://d10.design/free-resources): a free 3D board game box mockup tool and a free Kickstarter page template for Figma.
+- [Free 3D board game box mockup tool](https://d10.design/3d-box): turns box artwork into a 3D box mockup in the browser.
+
+## Services and starting prices
+
+- Kickstarter and Gamefound campaign page design: from $2,000.
+- CGI Kickstarter video: from $2,000.
+- 3D renders of boxes and components: from $500.
+- Board game graphic design and print-ready files: from $500.
+- Kickstarter design audit: $300 fixed rate.
+- Playtesting and game development.
+
+## Contact
+
+- Book a call: https://calendly.com/artem-d10-design/30min
+- Email: artem@d10.design
+- Kickstarter Expert Partner profile: https://www.kickstarter.com/profile/d10design
+- Artem Stepanov on LinkedIn: https://www.linkedin.com/in/artem-stepanov-d10/
+
+## Writing by D10 Design
+
+- [Design for the Scroll: How to Make Your Kickstarter Page Easy to Understand](https://updates.kickstarter.com/design-for-the-scroll-how-to-make-your-kickstarter-page-easy-to-understand/), Artem Stepanov on the Kickstarter blog, October 2026.
