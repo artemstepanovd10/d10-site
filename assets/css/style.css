@@ -589,3 +589,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .site-header__logo img, .site-header__badge img, .site-footer__logo img, .site-footer__badge img, .hero__badge-mobile img { width: 100%; height: auto; }
 .page--inner .site-header__badge { display: none; }
 .carousel__dots[hidden] { display: none; }
+
+/* ---------- AEO copy (Dec 2026): hero kicker, video captions, About block ---------- */
+.hero__content { top: 9.9rem; }
+.hero__kicker { margin-bottom: 1.2rem; font-size: 1.3rem; line-height: 1.8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--purple-dark); }
+.vslide__caption { position: absolute; left: 1.2rem; bottom: 1.2rem; z-index: 2; max-width: calc(100% - 2.4rem); padding: .4rem .9rem; border-radius: .6rem; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.2rem; line-height: 1.7rem; pointer-events: none; }
+.vslide.is-playing .vslide__caption { display: none; }
+.about { margin-top: 9rem; }
+.about__card { margin-top: 3.2rem; padding: 3.2rem; background: #fff; border-radius: var(--card-r); font-size: 1.6rem; line-height: 2.5rem; }
+.about__card p + p { margin-top: 1.2rem; }
+.about__card a, .svc__text a, .ticket__foot-note a, .res__lead a { color: var(--purple); }
+.about__contacts { font-weight: 600; }
+.site-footer__copy a { color: inherit; }
+@media (max-width: 1023px) {
+  .hero__kicker { order: 0; position: relative; z-index: 2; text-align: center; font-size: 1.2rem; margin-bottom: .8rem; }
+  .about { margin-top: 6rem; }
+  .about__card { padding: 2.2rem 1.8rem; font-size: 1.5rem; line-height: 2.3rem; }
+}
+.legal h2 { margin-top: 2.8rem; font-size: 2.2rem; line-height: 3rem; font-weight: 700; }
+.legal p, .legal ul { margin-top: 1.2rem; }
+.legal ul { padding-left: 2rem; }
+.legal li + li { margin-top: .8rem; }
+.vslide:not(.is-active) .vslide__caption { opacity: 0; }
+.legal ul { list-style: disc; }

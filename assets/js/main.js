@@ -50,9 +50,11 @@
 
   // Video slide: poster with a play button; the player loads only after a click
   function showPoster(slide) {
+    // keep the caption written in the HTML (project name) when the poster is redrawn
+    if (slide.capHTML === undefined) { var cap = slide.querySelector('.vslide__caption'); slide.capHTML = cap ? cap.outerHTML : ''; }
     slide.classList.remove('is-playing');
     slide.innerHTML = '<img class="vslide__poster" src="' + slide.dataset.poster + '" alt="" loading="lazy">' +
-      '<button class="vslide__play" type="button" aria-label="Play: ' + esc(slide.dataset.title) + '">' + PLAY_ICON + '</button>';
+      '<button class="vslide__play" type="button" aria-label="Play: ' + esc(slide.dataset.title) + '">' + PLAY_ICON + '</button>' + slide.capHTML;
   }
   function play(slide) {
     slide.classList.add('is-playing');
