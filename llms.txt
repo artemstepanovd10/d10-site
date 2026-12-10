@@ -8,18 +8,25 @@ Campaign videos are CGI: made entirely with computer graphics, with no live-acti
 
 ## Main pages
 
-- [Home](https://d10.design/): services, prices, examples, how we work and contact.
+- [Home](https://d10.design/): all services, examples, how we work and contact.
+- [Kickstarter & Gamefound page design](https://d10.design/kickstarter-page-design): campaign pages from $2,000, usually 3–5 weeks.
+- [CGI Kickstarter video](https://d10.design/cgi-kickstarter-video): campaign videos made entirely with computer graphics, from $2,000, no physical prototype needed.
+- [3D renders](https://d10.design/3d-renders): boxes and components from $500, usually about a week, no physical prototype needed.
+- [Board game graphic design](https://d10.design/graphic-design): components, boxes, rulebook layout and print-ready files, from $500.
+- [Kickstarter design audit](https://d10.design/design-audit): $300 fixed-price review with a written summary and a recorded video review.
+- [Playtesting & game development](https://d10.design/playtesting): expert and group playtests, balance, solo modes and expansions.
+- [About D10 Design](https://d10.design/about): who we are, Kickstarter Expert Partner status, team and co-founder.
+- [FAQ](https://d10.design/faq): prices, timing, payments, file ownership and other questions publishers ask.
 - [Free resources](https://d10.design/free-resources): a free 3D board game box mockup tool and a free Kickstarter page template for Figma.
 - [Free 3D board game box mockup tool](https://d10.design/3d-box): turns box artwork into a 3D box mockup in the browser.
 
-## Services and starting prices
+## How we work
 
-- Kickstarter and Gamefound campaign page design: from $2,000.
-- CGI Kickstarter video: from $2,000.
-- 3D renders of boxes and components: from $500.
-- Board game graphic design and print-ready files: from $500.
-- Kickstarter design audit: $300 fixed rate.
-- Playtesting and game development.
+- Every task is estimated before work starts; all costs are agreed in advance. Base rate: $50 per hour.
+- Payment once a month, for work already done.
+- All files and source files belong to the client.
+- 12 designers on the team; a new project can start within 2–3 business days.
+- No physical prototype needed: pages, renders and CGI videos are made from the game files.
 
 ## Contact
 
