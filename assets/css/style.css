@@ -693,3 +693,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 767px) {
   .site-header .nav-res { display: none; }
 }
+
+/* ---------- Home intro: What is D10 Design? (Dec 2026) ---------- */
+.intro { position: relative; z-index: 2; margin-top: 4rem; }
+.intro__card { margin-top: 2.4rem; padding: 4rem 4.8rem; background: #fff; border-radius: var(--card-r); font-size: 1.6rem; line-height: 2.5rem; letter-spacing: 0; }
+.intro__card p { max-width: 90rem; }
+.intro__card p + p { margin-top: 1.2rem; }
+.intro__lead { font-size: 2rem; line-height: 3rem; font-weight: 500; }
+.intro .stats { margin-top: 2.8rem; }
+.intro + .services .services__title { margin-top: 6rem; }
+@media (max-width: 1023px) {
+  .intro { margin-top: 4.4rem; }
+  .intro .section-title { text-align: center; }
+  .intro__card { padding: 2.4rem 2rem; }
+  .intro__lead { font-size: 1.8rem; line-height: 2.7rem; }
+  .intro + .services .services__title { margin-top: 4.4rem; }
+}
+@media (max-width: 767px) {
+  .stats { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .stats > div { display: flex; align-items: baseline; gap: 1.2rem; padding: 1.4rem 1.6rem; }
+  .stats b { flex: none; font-size: 2.2rem; line-height: 2.8rem; }
+  .stats span { margin-top: 0; }
+}
