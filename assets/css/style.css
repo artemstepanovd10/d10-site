@@ -109,17 +109,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__media {
   position: absolute; left: -8.5rem; top: -3.3rem; width: 45.6rem; height: 69rem;
 }
-.hero__media video, .hero__media img.hero__poster { width: 100%; height: 100%; object-fit: cover; }
+.hero__media video, .hero__media img.hero__poster { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 /* soft edges so the video melts into the page background */
 .hero__media::before, .hero__media::after, .hero__fade {
-  content: ""; position: absolute; pointer-events: none;
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
 }
 .hero__media::before { left: 0; top: 0; bottom: 0; width: 6.4rem; background: linear-gradient(90deg, var(--bg), rgba(239,233,226,0)); }
 .hero__media::after  { right: 0; top: 0; bottom: 0; width: 8.1rem; background: linear-gradient(270deg, var(--bg), rgba(239,233,226,0)); }
 .hero__fade { left: 0; right: 0; bottom: 0; height: 16.8rem; background: linear-gradient(0deg, var(--bg), rgba(239,233,226,0)); }
 .hero__badge-mobile { display: none; }
 
-.hero__content { position: absolute; left: 34rem; right: 0; top: 12.7rem; }
+.hero__content { position: absolute; z-index: 2; left: 34rem; right: 0; top: 12.7rem; }
 .hero__title { font-size: 3.4rem; line-height: 4.4rem; font-weight: 700; letter-spacing: 0; }
 .hero__subtitle { margin-top: 1.7rem; font-style: italic; }
 .hero__box {
@@ -455,7 +455,7 @@ a.pcard, button.pcard { cursor: pointer; }
    Tablet (768–1199px): the same layout, kept inside the screen
    ========================================================================= */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero__media { left: -14rem; }
+  .hero__media { left: -5rem; width: 36rem; height: 56rem; }
   .hero__content { left: 30rem; }
   .work__arrow--prev { left: -3rem; }
   .work__arrow--next { right: -3rem; }
@@ -463,7 +463,7 @@ a.pcard, button.pcard { cursor: pointer; }
   .player__screen { width: auto; flex: 1; height: auto; aspect-ratio: 617 / 412; }
   .svc__art--audit { left: auto; right: -2rem; width: 50%; top: 8rem; }
   .svc--audit .svc__text, .svc--audit .dots { max-width: 50%; }
-  .laptop { left: 50%; transform: translateX(-50%); width: min(76.2rem, 92%); }
+  .laptop { left: 0; right: 0; margin-inline: auto; width: min(76.2rem, 92%); }
   .svc__art--testing, .svc__art--production { width: 100%; left: 0; }
   .details { width: min(92.7rem, 100vw - 4rem); }
   .portfolio-grid { grid-template-columns: repeat(2, 30.6rem); }
