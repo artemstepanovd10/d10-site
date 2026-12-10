@@ -792,3 +792,6 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
 :where(img) { height: auto; }
 .tool-info { margin-top: 6rem; }
 .tool-info .qa { margin-top: 3.2rem; }
+
+.svcpage__more { margin-top: 1.6rem; font-weight: 600; }
+.svcpage__more a { color: var(--purple); text-underline-offset: .3rem; }
