@@ -587,7 +587,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* logos and badges always fill their box (also when the page scales up) */
 .site-header__logo img, .site-header__badge img, .site-footer__logo img, .site-footer__badge img, .hero__badge-mobile img { width: 100%; height: auto; }
-.page--inner .site-header__badge { display: none; }
 .carousel__dots[hidden] { display: none; }
 
 /* ---------- AEO copy (Dec 2026): hero kicker, video captions, About block ---------- */
@@ -681,4 +680,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .related__grid { grid-template-columns: 1fr; }
   .homefaq { margin-top: 6rem; }
   .site-footer__links { justify-content: flex-start; padding: 1.6rem 0 2.4rem; font-size: 1.4rem; }
+}
+
+/* ---------- Kickstarter Expert Partner badge: always visible (Dec 2026) ---------- */
+.site-footer__badge { top: 10rem; width: 10.4rem; }
+.site-footer__rule::before, .site-footer__rule::after { width: calc(50% - 6.8rem); }
+@media (max-width: 1023px) {
+  .site-header__badge { display: block; width: 7.6rem; margin-left: 1.6rem; flex: none; }
+  .hero__badge-mobile { display: none; }
+  .site-footer__badge { width: 12rem; margin-top: 2rem; }
+}
+@media (max-width: 767px) {
+  .site-header .nav-res { display: none; }
 }
