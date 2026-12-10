@@ -14,6 +14,37 @@
     });
   };
 
+  /* ---------------- Hero: the spinning die ----------------
+     The video plays by itself as soon as it has loaded. Where the browser refuses to autoplay
+     (iPhone in Low Power Mode, some data-saving browsers) the video is swapped for an animated
+     AVIF image of the same die, which animates without a tap. */
+  (function () {
+    var v = $('.hero__video');
+    if (!v) return;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    var swapped = false;
+    var swap = function () {
+      if (swapped || !v.dataset.fallback) return;
+      swapped = true;
+      var img = new Image();
+      img.className = 'hero__anim'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+      img.onload = function () { if (v.parentNode) v.parentNode.replaceChild(img, v); };
+      img.src = v.dataset.fallback;
+    };
+    var tryPlay = function () {
+      if (swapped || !v.paused) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') swap(); });
+    };
+    tryPlay();
+    v.addEventListener('canplay', tryPlay);
+    // still paused a few seconds after the data arrived: autoplay is being blocked silently
+    v.addEventListener('canplaythrough', function () { setTimeout(function () { if (v.paused && !document.hidden) swap(); }, 2500); });
+    // back to the tab / page restored from cache
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tryPlay(); });
+    window.addEventListener('pageshow', tryPlay);
+  })();
+
   /* ---------------- Carousels: Kickstarter pages, videos, partners ---------------- */
   var PLAY_ICON = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3S12.7.3 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>';
 

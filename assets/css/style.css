@@ -110,7 +110,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__media {
   position: absolute; left: -8.5rem; top: -3.3rem; width: 45.6rem; height: 69rem;
 }
-.hero__media video, .hero__media img.hero__poster { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media video, .hero__media img.hero__poster, .hero__media img.hero__anim { position: relative; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* never show the browser's own play button over the die */
+.hero__video::-webkit-media-controls,
+.hero__video::-webkit-media-controls-panel,
+.hero__video::-webkit-media-controls-overlay-play-button,
+.hero__video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; opacity: 0; }
 /* soft edges so the video melts into the page background */
 .hero__media::before, .hero__media::after, .hero__fade {
   content: ""; position: absolute; z-index: 1; pointer-events: none;
