@@ -715,3 +715,75 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stats b { flex: none; font-size: 2.2rem; line-height: 2.8rem; }
   .stats span { margin-top: 0; }
 }
+
+/* =====================================================================
+   Type scale (Dec 2026). One set of sizes for every page.
+   Desktop: 4.4 / 3.4 / 2.4 / 1.8 / 1.6 / 1.4 / 1.2 rem
+   Phone:   3.6 / 2.8 / 2.2 / 1.8 / 1.6 / 1.4 / 1.2 rem
+   Weights: 400 text, 600 interface, 700 headings.
+   ===================================================================== */
+:root {
+  --fs-display: 4.4rem; --lh-display: 5.2rem;
+  --fs-h2: 3.4rem;      --lh-h2: 4.4rem;
+  --fs-h3: 2.4rem;      --lh-h3: 3.2rem;
+  --fs-lead: 1.8rem;    --lh-lead: 2.8rem;
+  --fs-body: 1.6rem;    --lh-body: 2.5rem;
+  --fs-ui: 1.4rem;      --lh-ui: 2rem;
+  --fs-micro: 1.2rem;   --lh-micro: 1.7rem;
+}
+@media (max-width: 1023px) {
+  :root {
+    --fs-display: 3.6rem; --lh-display: 4.2rem;
+    --fs-h2: 2.8rem;      --lh-h2: 3.4rem;
+    --fs-h3: 2.2rem;      --lh-h3: 2.8rem;
+    --fs-lead: 1.8rem;    --lh-lead: 2.7rem;
+    --fs-body: 1.6rem;    --lh-body: 2.4rem;
+    --fs-ui: 1.4rem;      --lh-ui: 2rem;
+    --fs-micro: 1.2rem;   --lh-micro: 1.7rem;
+  }
+}
+
+/* display */
+.page-title, .svcpage .page-title, .section-title { font-size: var(--fs-display); line-height: var(--lh-display); }
+/* h2 */
+.section-title--md, .svc__title, .cta__title, .svcpage__h2, .res__title, .hero__title { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.ticket__title { font-size: var(--fs-h2); }
+.ticket__price-value { font-size: var(--fs-h2); }
+/* h3 */
+.step__title, .raised__sum, .qa h2, .qa h3, .svcpage__two h3, .stats b, .legal h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.raised__sum .cur { font-size: 1em; }
+/* lead */
+.page-lead, .svcpage .page-lead, .intro__lead { font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: 400; }
+.ticket__price-label, .step__num { font-size: var(--fs-lead); line-height: var(--lh-lead); }
+/* body */
+body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__sub, .step__text, .cta__text,
+.about__card, .legal, .qa, .intro__card, .svcpage__list, .svcpage__two > div, .hero__subtitle, .related__card b { font-size: var(--fs-body); line-height: var(--lh-body); }
+.dots li { font-size: var(--fs-body); }
+/* interface */
+.btn, .btn--sm, .site-header .btn--sm, .shot__title, .vslide__caption, .res__link, .res__alert, .res__alert strong, .res__caption, .res__note,
+.stats span, .hero__box, .hero__kicker, .site-footer__links, .related__card small { font-size: var(--fs-ui); line-height: var(--lh-ui); }
+.btn, .btn--sm { line-height: 1; }
+.btn--xl, .cta .btn, .hero__cta .btn { font-size: var(--fs-body); }
+.site-header .btn--sm, .site-footer .btn--sm { height: 4rem; padding: 0 1.8rem; }
+/* micro */
+.tag, .hero__tags .tag, .crumbs, .site-footer__copy, .site-footer__policy, .res__badge, .res__preview-cta, .res__steps li::before { font-size: var(--fs-micro); line-height: var(--lh-micro); }
+
+/* phone-only adjustments that keep the existing layouts */
+@media (max-width: 1023px) {
+  .vslide__caption { font-size: var(--fs-micro); line-height: var(--lh-micro); }
+  .ticket__price-value { font-size: var(--fs-display); }
+}
+@media (max-width: 767px) {
+  .stats > div { display: block; }
+  .stats span { margin-top: .4rem; }
+}
+/* art-directed blocks: room for the larger text (desktop) */
+@media (min-width: 1024px) {
+  .svc--landing { height: 48.4rem; }
+  .laptop { top: 16.2rem; }
+  .svc__art--production { top: 25rem; }
+  .svc--production .svc__body { min-height: 70rem; }
+  .svc--testing { height: 64rem; }
+  .svc__art--testing { top: 9.6rem; }
+}
+@media (max-width: 1023px) { .hero__title { font-size: var(--fs-display); line-height: var(--lh-display); } }
