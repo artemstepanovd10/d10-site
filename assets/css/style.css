@@ -813,3 +813,17 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
 .guides__card p { font-size: var(--fs-body); line-height: var(--lh-body); }
 .guides__card small { margin-top: auto; font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--purple); font-weight: 600; }
 @media (max-width: 1023px) { .guides { grid-template-columns: 1fr; } .guides__card { padding: 2.4rem 2rem; } }
+
+/* ---------- Mobile menu (Dec 2026): phones and tablets get a menu button ---------- */
+.menu-toggle, .mnav { display: none; }
+@media (max-width: 1023px) {
+  .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: .5rem; flex: none; width: 4.2rem; height: 4.2rem; margin-left: .8rem; padding: 0 1.1rem; border: 0; border-radius: 1.2rem; background: var(--white); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-toggle span { display: block; height: .2rem; border-radius: .1rem; background: var(--purple-dark); transition: transform .2s ease, opacity .2s ease; }
+  .site-header.is-open .menu-toggle span:nth-child(1) { transform: translateY(.7rem) rotate(45deg); }
+  .site-header.is-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .site-header.is-open .menu-toggle span:nth-child(3) { transform: translateY(-.7rem) rotate(-45deg); }
+  .mnav:not([hidden]) { display: flex; flex-direction: column; position: absolute; z-index: 20; top: 100%; left: 1.8rem; right: 1.8rem; padding: .8rem; background: var(--white); border-radius: 2rem; box-shadow: 0 1.2rem 3rem rgba(35,31,32,.16); }
+  .mnav a { padding: 1.4rem 1.6rem; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 600; color: var(--purple-dark); text-decoration: none; border-radius: 1.2rem; }
+  .mnav a + a { border-top: 1px solid var(--line); }
+  .mnav a:active, .mnav a:hover { color: var(--purple); background: var(--bg); }
+}
