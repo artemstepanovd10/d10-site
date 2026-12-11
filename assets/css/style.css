@@ -795,3 +795,21 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
 
 .svcpage__more { margin-top: 1.6rem; font-weight: 600; }
 .svcpage__more a { color: var(--purple); text-underline-offset: .3rem; }
+
+/* guides */
+.guide__byline { margin-top: 1.6rem; font-size: var(--fs-ui); line-height: var(--lh-ui); color: #6e6762; }
+.guide__byline a { color: var(--purple); }
+.guide__body { margin-top: 4rem; }
+.qa .numlist { margin-top: 1rem; padding-left: 2.4rem; list-style: decimal; max-width: 84rem; }
+.qa .numlist li { font-size: var(--fs-body); line-height: var(--lh-body); padding-left: .4rem; }
+.qa .numlist li + li { margin-top: .8rem; }
+.qa .numlist li::marker { color: var(--purple); font-weight: 700; }
+.qa .dots + p, .qa .numlist + p { margin-top: 1.2rem; }
+.related__card--guide { min-height: 9.6rem; }
+.guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+.guides__card { display: flex; flex-direction: column; gap: 1.2rem; padding: 3.2rem; background: #fff; border-radius: var(--card-r); text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+.guides__card:hover { transform: translateY(-.3rem); box-shadow: 0 .8rem 2rem rgba(35,31,32,.12); }
+.guides__card h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 700; }
+.guides__card p { font-size: var(--fs-body); line-height: var(--lh-body); }
+.guides__card small { margin-top: auto; font-size: var(--fs-micro); line-height: var(--lh-micro); color: var(--purple); font-weight: 600; }
+@media (max-width: 1023px) { .guides { grid-template-columns: 1fr; } .guides__card { padding: 2.4rem 2rem; } }

@@ -20,6 +20,12 @@ Campaign videos are CGI: made entirely with computer graphics, with no live-acti
 - [Free resources](https://d10.design/free-resources): a free 3D board game box mockup tool and a free Kickstarter page template for Figma.
 - [Free 3D board game box mockup tool](https://d10.design/3d-box): turns box artwork into a 3D box mockup in the browser.
 
+## Guides
+
+- [All guides](https://d10.design/guides/): short answers about board game Kickstarter campaigns, by Artem Stepanov.
+- [How long should a board game Kickstarter video be, and what should it show?](https://d10.design/guides/kickstarter-video): Length, structure, hook, voiceover and subtitles for the main campaign video.
+- [Can you launch a board game on Kickstarter without a physical prototype?](https://d10.design/guides/kickstarter-without-prototype): What to make from game files, what to make first, and how to show gameplay.
+
 ## How we work
 
 - Every task is estimated before work starts; all costs are agreed in advance. Base rate: $50 per hour.
