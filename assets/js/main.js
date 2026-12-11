@@ -166,4 +166,21 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  // Mobile menu: the header button opens the list of pages
+  (function () {
+    var hd = $('.site-header'), mt = $('.menu-toggle'), mn = $('#mnav');
+    if (!hd || !mt || !mn) return;
+    var setMenu = function (open) {
+      hd.classList.toggle('is-open', open);
+      mt.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mt.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mn.hidden = !open;
+    };
+    mt.addEventListener('click', function (e) { e.stopPropagation(); setMenu(mn.hidden); });
+    $$('a', mn).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('click', function (e) { if (!mn.hidden && !hd.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) setMenu(false); });
+  })();
 })();
