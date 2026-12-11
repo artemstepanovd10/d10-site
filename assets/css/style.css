@@ -26,8 +26,8 @@
 
 html { font-size: 10px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 /* 1024px and wider: the 1200px design scales with the window, so nothing can collide */
-@media (min-width: 1024px) { html { font-size: min(calc((100vw - var(--sbw, 0px)) / 120), 12px); } }
-/* Above 1440 px the layout stops growing: 1rem stays 12px, the content stays centred and the sides widen (Dec 2026). */
+@media (min-width: 1024px) { html { font-size: min(calc((100vw - var(--sbw, 0px)) / 120), 14.4px); } }
+/* Above 1728 px the layout stops growing: 1rem stays 14.4px, the content stays centred and the sides widen (Dec 2026). */
 @media (max-width: 767px)  { html { font-size: clamp(8.5px, calc(100vw / 37.5), 12.5px); } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -418,6 +418,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- 3D box tool page ---------- */
 .tool-head { padding-bottom: 1.6rem; }
 .tool-frame { display: block; width: 100%; height: max(76rem, calc(100vh - 8rem)); border: 0; }
+/* Wide screens: the tool's preview window is as wide as the site's text area (.container), the side panels reach
+   past it, then the page margins. 644px = the app's two side panels, gaps and padding (304 + 284 + 4 x 14);
+   the -10px offset makes up for the left panel being 20px wider than the right one. */
+@media (min-width: 1024px) {
+  .tool-frame {
+    --tool-w: min(calc(min(88rem, 100% - 4rem) + 644px), 100% - 4rem);
+    width: var(--tool-w);
+    margin-left: max(2rem, calc((100% - var(--tool-w)) / 2 - 10px));
+  }
+}
 .page--tool .site-footer { margin-top: 6rem; }
 
 /* ---------- Scroll reveal ---------- */
