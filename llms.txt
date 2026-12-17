@@ -19,6 +19,7 @@ Campaign videos are CGI: made entirely with computer graphics, with no live-acti
 - [FAQ](https://d10.design/faq): prices, timing, payments, file ownership and other questions publishers ask.
 - [Free resources](https://d10.design/free-resources): a free 3D board game box mockup tool and a free Kickstarter page template for Figma.
 - [Free 3D board game box mockup tool](https://d10.design/3d-box): turns box artwork into a 3D box mockup in the browser.
+- [Privacy policy](https://d10.design/policy): data, cookies and contact.
 
 ## Guides
 
