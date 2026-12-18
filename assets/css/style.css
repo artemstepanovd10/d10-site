@@ -614,6 +614,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__card a, .svc__text a, .ticket__foot-note a, .res__lead a { color: var(--purple); }
 .about__contacts { font-weight: 600; }
 .site-footer__copy a { color: inherit; }
+.site-footer__policy { white-space: nowrap; }
+.site-footer__yt { display: inline-flex; vertical-align: middle; margin-left: .5em; line-height: 0; }
+.site-footer__yt svg { width: 2.2em; height: auto; display: block; }
+.site-footer__yt:hover svg, .site-footer__yt:focus-visible svg { opacity: .85; }
+.site-footer__copy { flex: 1 1 auto; padding-right: 1.6rem; }
 @media (max-width: 1023px) {
   .hero__kicker { order: 0; position: relative; z-index: 2; text-align: center; font-size: 1.2rem; margin-bottom: .8rem; }
   .about { margin-top: 6rem; }
