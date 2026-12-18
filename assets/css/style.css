@@ -595,7 +595,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .legal { padding: 2.4rem 2rem; font-size: 1.5rem; line-height: 2.3rem; }
 }
 @media (min-width: 1024px) {
-  .site-footer__bottom { display: contents; }
+  .site-footer__bottom { position: absolute; left: 0; right: 0; top: 14.1rem; display: flex; align-items: center; gap: 3.2rem; }
+  .site-footer__bottom > .site-footer__copy, .site-footer__bottom > .site-footer__policy { position: static; }
+}
+@media (max-width: 1023px) {
+  .site-footer__bottom { flex-wrap: wrap; align-items: center; row-gap: 1.2rem; }
+  .site-footer__bottom > .site-footer__copy { flex-basis: 100%; padding-right: 0; }
 }
 @media (max-width: 1023px) { .br-d { display: none; } }
 
@@ -615,9 +620,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .about__contacts { font-weight: 600; }
 .site-footer__copy a { color: inherit; }
 .site-footer__policy { white-space: nowrap; }
-.site-footer__yt { display: inline-flex; vertical-align: middle; margin-left: .5em; line-height: 0; }
-.site-footer__yt svg { width: 2.2em; height: auto; display: block; }
-.site-footer__yt:hover svg, .site-footer__yt:focus-visible svg { opacity: .85; }
+/* YouTube link: own place on the right of the bottom row, away from the Kickstarter badge; icon + label (rule 23) */
+.site-footer__yt { display: inline-flex; align-items: center; gap: .6em; color: inherit; text-decoration: none; white-space: nowrap; font-size: var(--fs-micro); line-height: var(--lh-micro); }
+.site-footer__yt svg { width: 1.9em; height: auto; flex: none; display: block; }
+.site-footer__yt span { text-decoration: underline; }
+.site-footer__yt:hover span, .site-footer__yt:focus-visible span { color: var(--purple); }
 .site-footer__copy { flex: 1 1 auto; padding-right: 1.6rem; }
 @media (max-width: 1023px) {
   .hero__kicker { order: 0; position: relative; z-index: 2; text-align: center; font-size: 1.2rem; margin-bottom: .8rem; }
