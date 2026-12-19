@@ -854,3 +854,14 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
   .mnav a + a { border-top: 1px solid var(--line); }
   .mnav a:active, .mnav a:hover { color: var(--purple); background: var(--bg); }
 }
+
+/* ---------- Home showreel, before Our services (Dec 2026) ---------- */
+.showreel { position: relative; z-index: 2; margin-top: 6rem; }
+.showreel__lead { margin: 1.2rem auto 0; max-width: 72rem; text-align: center; font-size: var(--fs-lead); line-height: var(--lh-lead); }
+.showreel__video { max-width: 104rem; margin: 2.8rem auto 0; box-shadow: 0 1.2rem 3rem rgba(35, 31, 32, 0.25); }
+.showreel + .services .services__title { margin-top: 6rem; }
+@media (max-width: 1023px) {
+  .showreel { margin-top: 4.4rem; }
+  .showreel__video { margin-top: 2rem; }
+  .showreel + .services .services__title { margin-top: 4.4rem; }
+}
