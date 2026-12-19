@@ -63,6 +63,12 @@
       : '<video src="' + slide.dataset.mp4 + '" poster="' + slide.dataset.poster + '" controls autoplay playsinline></video>';
   }
 
+  // Single video outside a carousel (home showreel): same poster and play button, the player loads after a click
+  $$('.vslide--solo').forEach(function (s) {
+    showPoster(s);
+    s.addEventListener('click', function (e) { if (e.target.closest('.vslide__play')) play(s); });
+  });
+
   $$('[data-carousel]').forEach(function (root) {
     var vp = $('[data-carousel-viewport]', root);
     var track = vp.querySelector('ul');
