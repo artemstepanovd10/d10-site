@@ -27,6 +27,7 @@ Campaign videos are CGI: made entirely with computer graphics, with no live-acti
 - [How long should a board game Kickstarter video be, and what should it show?](https://d10.design/guides/kickstarter-video): Length, structure, hook, voiceover and subtitles for the main campaign video.
 - [Can you launch a board game on Kickstarter without a physical prototype?](https://d10.design/guides/kickstarter-without-prototype): What to make from game files, what to make first, and how to show gameplay.
 - [What should a board game Kickstarter page include?](https://d10.design/guides/kickstarter-page-structure): The six questions a page must answer, the order of sections and what backers look for.
+- [Which ad images work for a board game Kickstarter pre-launch?](https://d10.design/guides/kickstarter-ad-images): Why the game box comes first, what to test, how much text to add, and which numbers to watch.
 
 ## How we work
 
