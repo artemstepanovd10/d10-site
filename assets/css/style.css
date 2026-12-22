@@ -833,6 +833,19 @@ body, .svc__text, .svc .dots li, .ticket .dots li, .svc .after-list, .ticket__su
 .qa .numlist li::marker { color: var(--purple); font-weight: 700; }
 .qa .dots + p, .qa .numlist + p { margin-top: 1.2rem; }
 .related__card--guide { min-height: 9.6rem; }
+/* rows of example images: one row shares one height, each width follows the image ratio (--r) */
+.adshots { margin: 2rem 0 0; }
+.adshots figcaption { font-size: var(--fs-ui); line-height: var(--lh-ui); color: #6e6762; }
+.adshots figcaption b { color: var(--ink); }
+.adshots__set { display: flex; gap: 1.2rem; margin-top: .8rem; }
+.adshots__row { display: contents; }
+.adshots img { flex: var(--r, .8) 1 0; width: 0; min-width: 0; height: auto; align-self: flex-start; border-radius: 1.2rem; box-shadow: 0 0 0 1px rgba(35,31,32,.1); }
+.adshots .is-tall { --r: .5625; }
+.adshots + p { margin-top: 2rem; }
+@media (max-width: 767px) {
+  .adshots__set { flex-direction: column; gap: 1rem; }
+  .adshots__row { display: flex; gap: 1rem; }
+}
 .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
 .guides__card { display: flex; flex-direction: column; gap: 1.2rem; padding: 3.2rem; background: #fff; border-radius: var(--card-r); text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
 .guides__card:hover { transform: translateY(-.3rem); box-shadow: 0 .8rem 2rem rgba(35,31,32,.12); }
